@@ -54,6 +54,7 @@ fun LiteralLauncherApp(vm: LauncherViewModel = viewModel()) {
     // Collect state from ViewModel
     val currentTime by vm.currentTime.collectAsState()
     val batteryLevel by vm.batteryLevel.collectAsState()
+    val isCharging by vm.isCharging.collectAsState()
     val allApps by vm.allApps.collectAsState()
     val slotStates by vm.slotStates.collectAsState()
     val renameVersion by vm.renameVersion.collectAsState()
@@ -156,6 +157,7 @@ fun LiteralLauncherApp(vm: LauncherViewModel = viewModel()) {
             widgetColor = widgetColor,
             currentTime = currentTime,
             batteryLevel = batteryLevel,
+            isCharging = isCharging,
             showClock = showClock,
             showDate = showDate,
             showBattery = showBattery,

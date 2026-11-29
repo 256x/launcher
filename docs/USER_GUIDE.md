@@ -2,7 +2,7 @@
 
 ## Home Screen
 
-The home screen shows your clock, date, and battery level in the center.
+The home screen shows your clock, date, and battery level in the center. A `+` is appended to the battery level while charging (e.g. `85%+`).
 
 Around the edges are six invisible tap zones — top/middle/bottom on each side. Each can be assigned to an app.
 

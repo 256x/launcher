@@ -1,1 +1,1 @@
-Enlarged the launcher icon lettering to match the other Literal apps.
+New: a + is shown after the battery level while charging.

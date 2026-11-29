@@ -42,6 +42,8 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
     // --- Battery ---
     private val _batteryLevel = MutableStateFlow(readBatteryLevel(app))
     val batteryLevel: StateFlow<Int> = _batteryLevel.asStateFlow()
+    private val _isCharging = MutableStateFlow(false)
+    val isCharging: StateFlow<Boolean> = _isCharging.asStateFlow()
 
     // --- App list ---
     private val _allApps = MutableStateFlow<List<Pair<String, String>>>(emptyList())
@@ -88,6 +90,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
     // Persistent battery receiver (registered once, not polled)
     private val batteryReceiver = object : BroadcastReceiver() {
         override fun onReceive(ctx: Context, intent: Intent) {
+            _isCharging.value = intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0
             val level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
             val scale = intent.getIntExtra(BatteryManager.EXTRA_SCALE, -1)
             if (level >= 0 && scale > 0) {

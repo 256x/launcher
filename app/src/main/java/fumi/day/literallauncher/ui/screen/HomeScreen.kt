@@ -47,6 +47,7 @@ fun HomeScreen(
     widgetColor: Color,
     currentTime: LocalDateTime,
     batteryLevel: Int,
+    isCharging: Boolean,
     showClock: Boolean,
     showDate: Boolean,
     showBattery: Boolean,
@@ -113,7 +114,7 @@ fun HomeScreen(
             }
             if (showBattery) {
                 Text(
-                    text = "$batteryLevel%",
+                    text = if (isCharging) "$batteryLevel%+" else "$batteryLevel%",
                     color = widgetColor,
                     fontSize = (screenW * 0.045f * globalScale).sp,
                     fontFamily = currentFont,
